@@ -22,6 +22,15 @@ One-minute noise is brutal: a full-size round trip costs about 40 bps in fee, sl
 
 For comparison, buy-and-hold makes +$29.67 on the same window with a 1.94% drawdown — but holds through every downtrend, while this bot steps aside when the trend breaks. Stress check on the same window played backwards (a falling market): -$38.37, only a little worse than buy-and-hold's -$29 there.
 
+Official local grade (`grade-local --driver process`, kit's own harness):
+
+- Status: finished, `l1.reproduced: true` (two runs, identical action logs)
+- Net PnL: **+$25.68** (25,682,283 micro-USDC), return +2.57%
+- Trades: 6, rejected orders: 0, win rate: 100%
+- Max drawdown: 1.18%, Sharpe (per bar): 0.035
+- Fees paid: $2.44
+- Dev gate (net PnL > $0): **PASSED** — the bot races.
+
 ## Running
 
 Standard library only, Python 3.13, no network. The bot speaks `agent-fun/bars-replay/v1` on stdin/stdout:
